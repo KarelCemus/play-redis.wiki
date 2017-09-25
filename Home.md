@@ -33,3 +33,11 @@ connection providing results through `scala.concurrent.Future`.
 Second, the `CacheApi` is a thin **blocking** wrapper around the asynchronous implementation.
 Third, there are other implementations supporting contemporary versions of the `CacheApi`s 
 bundled within Play framework. Finally, `play-redis` also supports Java version of the API.
+
+
+# How to Start
+
+1. Add this library into your project
+2. [[Integrate the module|Integration Guide]] and expose APIs
+3. See the [[configuration options|Configuration]]
+4. [[Browse examples of use|How-to-Use]]
