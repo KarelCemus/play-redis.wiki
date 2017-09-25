@@ -1,3 +1,5 @@
+# Redis Cache module for Play framework
+
 By default, [Play framework 2](http://playframework.com/) is delivered with EHCache module implementing
 [SyncCacheApi and AsyncCacheApi](https://playframework.com/documentation/2.6.x/ScalaCache).
 This module enables use of the **redis-server**, i.e., key/value cache, within the
