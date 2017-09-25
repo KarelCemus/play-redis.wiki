@@ -15,14 +15,14 @@ of the framework is **fully non-blocking**, most of the provided facades are **o
 
 <center>
 
-|    | Trait                                | Language | Blocking     | Features |     |
-| -- | ------------------------------------ | :------: | :----------: | :------: | :-- |
-| 1. | `play.api.cache.redis.CacheApi`      | Scala    | *blocking*   | advanced |     |
-| 2. | `play.api.cache.redis.CacheAsyncApi` | Scala    | non-blocking | advanced |     |
-| 3. | `play.api.cache.SyncCacheApi`        | Scala    | *blocking*   | basic    | *new in Play 2.6.x* |
-| 4. | `play.api.cache.AsyncCacheApi`       | Scala    | non-blocking | basic    | *new in Play 2.6.x* |
-| 5. | `play.cache.SyncCacheApi`            | Java     | *blocking*   | basic    | *new in Play 2.6.x* |
-| 6. | `play.cache.AsyncCacheApi`           | Java     | non-blocking | basic    | *new in Play 2.6.x* |
+|    | Trait                                | Language | Blocking     | Features |
+| -- | ------------------------------------ | :------: | :----------: | :------: |
+| 1. | `play.api.cache.redis.CacheApi`      | Scala    | *blocking*   | advanced |
+| 2. | `play.api.cache.redis.CacheAsyncApi` | Scala    | non-blocking | advanced |
+| 3. | `play.api.cache.SyncCacheApi`        | Scala    | *blocking*   | basic    |
+| 4. | `play.api.cache.AsyncCacheApi`       | Scala    | non-blocking | basic    |
+| 5. | `play.cache.SyncCacheApi`            | Java     | *blocking*   | basic    |
+| 6. | `play.cache.AsyncCacheApi`           | Java     | non-blocking | basic    |
 
 </center>
 
