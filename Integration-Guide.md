@@ -1,7 +1,7 @@
 The library comes with the support of both compile-time and runtime-time dependency injection.
 Although the use of runtime-time injection is preferred, both options are equal and fully implemented.
 
-## Runtime-time DI
+## Runtime-time Dependency Injection
 
 You **must enable the redis cache module** in `application.conf`:
 
@@ -12,7 +12,7 @@ play.modules.enabled += "play.api.cache.redis.RedisCacheModule"
 
 It will bind all required components and make them available through runtime DI according to the configuration.
 
-## Compile-time DI
+## Compile-time Dependency Injection
 
 To use compile-time DI, mix `play.api.cache.redis.RedisCacheComponents`
 into your `BuiltInComponentsFromContext` subclass. It exposes `cacheApi` method
