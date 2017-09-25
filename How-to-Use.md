@@ -2,6 +2,26 @@ When you have the library added to your project, you can safely inject the `play
 
 Besides various common operations over the cache, the API supports working with the collections: List, Set, and Map. First, create a typed worker to use the collection under the give key. For example: `cache.list[ String ]( "my-list" )` Then you can fully operate the collection. Please **be aware of the complexity** of the operations and **optimize your code**. Although the API is simple and seems efficient, each of your calls is transmitted to Redis.
 
+
+## Checking operation result
+
+Regardless of current API, all operations throw an exception when fail. Consequently,
+successful invocations do not throw an exception. The only difference is in checking for errors.
+While synchronous APIs really throw an exception, asynchronous API returns a `Future`
+wrapping both the success and the exception, i.e., use `onFailure` or `onComplete` to
+check for errors.
+
+## Limitations
+
+The major limitation of this module is data serialization required for their transmission to and from the server. Play-redis provides native serialization support to basic data types such as String, Int, etc.
+However, for other objects including collections, it uses `JavaSerializer` by default.
+
+Since Akka 2.4.1, default `JavaSerializer` is [officially considered inefficient for production use](https://github.com/akka/akka/pull/18552).
+Nevertheless, to keep things simple, play-redis **still uses this inefficient serializer NOT to enforce** any serialization
+library to end users. Although, it recommends [kryo serializer](https://github.com/romix/akka-kryo-serialization) claiming
+great performance and small output stream. Any serialization library can be smoothly connected through Akka
+configuration, see the [official Akka documentation](http://doc.akka.io/docs/akka/current/scala/serialization.html).
+
 ## Use of `CacheApi`
 
 ```scala
@@ -230,21 +250,3 @@ class MyController @Inject() ( cache: CacheApi ) {
 }
 ```
 
-## Checking operation result
-
-Regardless of current API, all operations throw an exception when fail. Consequently,
-successful invocations do not throw an exception. The only difference is in checking for errors.
-While synchronous APIs really throw an exception, asynchronous API returns a `Future`
-wrapping both the success and the exception, i.e., use `onFailure` or `onComplete` to
-check for errors.
-
-## Limitations
-
-The major limitation of this module is data serialization required for their transmission to and from the server. Play-redis provides native serialization support to basic data types such as String, Int, etc.
-However, for other objects including collections, it uses `JavaSerializer` by default.
-
-Since Akka 2.4.1, default `JavaSerializer` is [officially considered inefficient for production use](https://github.com/akka/akka/pull/18552).
-Nevertheless, to keep things simple, play-redis **still uses this inefficient serializer NOT to enforce** any serialization
-library to end users. Although, it recommends [kryo serializer](https://github.com/romix/akka-kryo-serialization) claiming
-great performance and small output stream. Any serialization library can be smoothly connected through Akka
-configuration, see the [official Akka documentation](http://doc.akka.io/docs/akka/current/scala/serialization.html).
