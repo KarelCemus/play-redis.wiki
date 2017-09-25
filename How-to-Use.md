@@ -228,7 +228,7 @@ class MyController @Inject() ( cache: CacheApi ) {
   // remove the value
   cache.map[ Int ]( "my-map" ).remove( "ABC" )
 }
-
+```
 
 ## Checking operation result
 
