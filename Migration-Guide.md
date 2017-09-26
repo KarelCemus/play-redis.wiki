@@ -1,3 +1,5 @@
+This document extends the [CHANGELOG](https://github.com/KarelCemus/play-redis/blob/master/CHANGELOG.md) summing up the most of the changes. There are discussed only the complex changes to provide tips on migration.
+
 ## Migration from 1.6.x to 2.0.x
 
 The major goal of the 2.0.x version was to support named caches and clean up the code to ease maintenance. In the consequence, there was major redesign of the configuration, several properties were removed or replaced and some other were introduced instead. However, for simple cases and probably most setups, the configuration can be left intact.
