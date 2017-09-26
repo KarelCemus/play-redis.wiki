@@ -140,6 +140,15 @@ To enable redis cache on Heroku we have to do the following steps:
 
 ## Overview
 
+### Module wide (valid only under the root)
+
+| Key                         | Type     | Default                         | Description                         |
+|-------------------------------------|---------:|--------------------------------:|-------------------------------------|
+| play.cache.redis.bind-default | Boolean   | `true` | Whether to bind default unqualified APIs. Applies only with runtime DI  |
+| play.cache.redis.default-cache | String   | `play` | Named of the default cache, applies with `bind-default`                          |
+
+
+### Instance-specific (can be locally overwritten)
 
 | Key                         | Type     | Default                         | Description                         |
 |-------------------------------------|---------:|--------------------------------:|-------------------------------------|
@@ -147,7 +156,5 @@ To enable redis cache on Heroku we have to do the following steps:
 | play.cache.redis.timeout    | Duration | `1s`                            | conversion timeout applied by `SyncAPI` to convert `Future[T]` to `T`|
 | play.cache.redis.dispatcher | String   | `akka.actor.default-dispatcher` | Akka actor                          |
 | play.cache.redis.recovery   | String   | `log-and-default`               | Defines behavior when command execution fails. Accepted values are `log-and-fail` to log the error and rethrow the exception, `log-and-default` to log the failure and return default value neutral to the operation, `log-condensed-and-default` `log-condensed-and-fail` produce shorter but less informative error logs, and `custom` indicates the user binds his own implementation of `RecoveryPolicy`.        |
-| play.cache.redis.bind-default | Boolean   | `true` | Whether to bind default unqualified APIs. Applies only with runtime DI  |
-| play.cache.redis.default-cache | String   | `play` | Named of the default cache, applies with `bind-default`                          |
 
 
