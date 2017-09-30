@@ -1,6 +1,6 @@
 Default configuration and very detailed manual is available in [reference.conf](https://github.com/KarelCemus/play-redis/blob/master/src/main/resources/reference.conf). It can be overwritten in your `conf/application.conf` file.
 
-There are several features supported in the configuration, they are discussed below. However, by default, there is no need for any further configuration. Default settings are set to the standalone instance running on `localhost:6379?db=1`, which is default for redis server. This instance is named `play` but is also exposed as a default implementation.
+There are several features supported in the configuration, they are discussed below. However, by default, there is no need for any further configuration. Default settings are set to the standalone instance running on `localhost:6379?db=0`, which is default for redis server. This instance is named `play` but is also exposed as a default implementation.
 
 **The configuration root is `play.cache.redis`**
 
@@ -14,7 +14,7 @@ This implementation supports both standalone and cluster instances. By default, 
     # redis server: port
     port:       6379
     # redis server: database number (optional)
-    database:   1
+    database:   0
     # authentication password (optional)
     password:   null
   }
@@ -48,15 +48,15 @@ play.cache.redis {
 
 Play framework supports [named caches](https://www.playframework.com/documentation/2.6.x/ScalaCache#Accessing-different-caches) through a qualifier. For a simplicity, the default cache is also exposed without a qualifier to ease the access. This feature can be disabled by `bind-default` property, which defaults to true. The name of the default cache is defined in `default-cache` property, which defaults to `play` to keep consistency with Play framework.
 
-The configuration of instances is recursive. Everything instance-specific can be defined under the root `play.cache.redis` as well as locally overwritten in the configuration of the particular named instance.
+The configuration of each instance is inherited from the `play.cache.redis` configuration. Inherited values may be locally overridden by the instance's own configuration (e.g., `play.cache.redis.instances.myNamedCache`)
 
 Named caches are defined under the `play.cache.redis.instances` node, which automatically **disables and ignores** the default cache defined directly under the root `play.cache.redis`. The instances are defined as a map with name-definition pairs.
 
 ``` 
 play.cache.redis {
 
-  # source property default to standalone
-  # source: standalone
+  # source property; standalone is default
+  source: standalone
 
   instances {
     play {
@@ -64,10 +64,10 @@ play.cache.redis {
       host:       localhost
       port:       6379
     }
-    cluster {
+    myNamedCache {
       source: cluster
-      cluster [
-        { host: localhost, port: 6379 }
+      cluster: [
+        { host: localhost, port: 6380 }
       ]
     }
   }
