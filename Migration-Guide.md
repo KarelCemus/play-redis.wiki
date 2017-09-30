@@ -11,7 +11,7 @@ The major goal of the 2.0.x version was to support named caches and clean up the
 - `configuration` property was redesigned and renamed to `source`. Valid values are now `standalone`, `cluster`, `connection-string`, and `custom`. See [documentation](https://github.com/KarelCemus/play-redis/wiki/Configuration#standalone-vs-cluster) for more details.
 - `connection-string-variable` was replaced by the `connection-string` property defining the connection string itself. The value is now passed directly into the property through, e.g., `${REDIS_URL}`, which HOCON correctly resolves. This applies when combined with `source: connection-string`.
 - `wait` property renamed to `timeout`
-- `source`, `timeout`, `dispatcher`, and `recovery` defines defaults and be locally overwritten within each named cache configuration.
+- `source`, `timeout`, `dispatcher`, and `recovery` define defaults and may be locally overwritten within each named cache configuration.
 - introduced `bind-default` property (default is true) indicating whether to bind the default instance to unqualified APIs.
 - introduced `default-cache` property (default is `play`) defining the name of the default instance
 
