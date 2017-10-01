@@ -27,13 +27,15 @@ configuration, see the [official Akka documentation](http://doc.akka.io/docs/akk
 Some operations, e.g., `getOrElse` and `getOrFuture`, besides the intended computation of the value, invoke a side-effect to store and cache the value, e.g., with the `set` operation. However, though it is usually correct to wait for the side-effect and process the occasional error, there exist situations, where it is safe to ignore the result of the side-effect and return the value directly. This mechanism is handled by the `InvocationPolicy` trait, where default `LazyInvocation` waits for the result and considers the error (if any), while `EagerInvocation` does not wait for the result and ignores the error if happens.
 
 ```scala
- // there applies default LazyInvocation
+ // this applies default LazyInvocation waiting for
+ // the result of the side-effect
  cache.getOrElse( "my-key" )( "my-value" )
 ```
 
 ```scala
+ import play.api.cache.redis._
  implicit val invocationPolicy = EagerInvocation
- // there applies EagerInvocation not-waiting 
+ // this applies EagerInvocation not-waiting 
  // for the result of the side-effect
  cache.getOrElse( "my-key" )( "my-value" )
 ```
