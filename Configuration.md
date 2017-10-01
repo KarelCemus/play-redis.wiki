@@ -83,6 +83,8 @@ Each cache can optionally define a namespace for keys. It means that each key is
 1. either we have multiple named caches working with the same redis database,
 2. or there is another application working with the same redis database.
 
+This property may be locally overriden for each named cache.
+
 
 ### Timeout
 
