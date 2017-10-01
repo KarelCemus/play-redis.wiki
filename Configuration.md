@@ -76,6 +76,14 @@ play.cache.redis {
 ```
 
 
+### Namespace prefix
+
+Each cache can optionally define a namespace for keys. It means that each key is automatically prefixed. For example, having `prefix: "my-prefix"` and the key `my-key`, the cache operates with `my-prefix:my-key`. This behavior is especially useful to avoid collisions, when:
+
+1. either we have multiple named caches working with the same redis database,
+2. or there is another application working with the same redis database.
+
+
 ### Timeout
 
 The `play-redis` is designed fully asynchronously and there is no timeout applied
@@ -148,12 +156,13 @@ To enable redis cache on Heroku we have to do the following steps:
 | play.cache.redis.default-cache | String   | `play` | Named of the default cache, applies with `bind-default`                          |
 
 
-### Instance-specific (can be locally overwritten)
+### Instance-specific (can be locally overridden)
 
 | Key                         | Type     | Default                         | Description                         |
 |-------------------------------------|---------:|--------------------------------:|-------------------------------------|
 | play.cache.redis.source     | String   | `standalone`                        | Defines the source of the configuration. Accepted values are `standalone`, `cluster`, `connection-string`, and `custom` |
 | play.cache.redis.timeout    | Duration | `1s`                            | conversion timeout applied by `SyncAPI` to convert `Future[T]` to `T`|
+| play.cache.redis.prefix    | String | `null`                            | optional namespace, i.e., key prefix |
 | play.cache.redis.dispatcher | String   | `akka.actor.default-dispatcher` | Akka actor                          |
 | play.cache.redis.recovery   | String   | `log-and-default`               | Defines behavior when command execution fails. Accepted values are `log-and-fail` to log the error and rethrow the exception, `log-and-default` to log the failure and return default value neutral to the operation, `log-condensed-and-default` `log-condensed-and-fail` produce shorter but less informative error logs, and `custom` indicates the user binds his own implementation of `RecoveryPolicy`.        |
 
