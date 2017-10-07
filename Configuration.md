@@ -34,8 +34,6 @@ play.cache.redis {
       host:        localhost
       # required integer, defining a port the node is running on
       port:        6379
-      # optional integer, defines a database to connect to
-      database:    null
       # optional string, defines a password to use
       password:    null
     }
@@ -83,7 +81,7 @@ Each cache can optionally define a namespace for keys. It means that each key is
 1. either we have multiple named caches working with the same redis database,
 2. or there is another application working with the same redis database.
 
-This property may be locally overriden for each named cache.
+This property may be locally overridden for each named cache.
 
 
 ### Timeout
