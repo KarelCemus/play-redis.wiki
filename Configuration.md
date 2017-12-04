@@ -112,7 +112,33 @@ There are two major implementations. They both log the failure at first, and whi
 the exception and let the application to deal with it, the other returns some neutral value, which
 should result in behavior like there is no cache (default policy). However, besides these, it is possible, e.g., to also implement your own policy to, e.g., rerun a failed command. For more information see `RecoveryPolicy` trait.
 
+Besides the default implementations, you are free to extend the `RecoveryPolicy` trait and provide your own implementation. For example:
 
+```scala
+class MyPolicy extends RecoveryPolicy {
+  def recoverFrom[ T ]( rerun: => Future[ T ], default: => Future[ T ], failure: RedisException ) = default
+}
+```
+
+Next, name it and update the configuration file: `play.cache.redis.recovery: custom`, where `custom` is the name. Any name is possible.
+
+Then, if you use runtime DI (e.g. Guice), you have to bind the named `RecoveryPolicy` trait to your implementation. For example, create a module for it. Don't forget to register the module into enabled modules. And that's it.
+
+```scala
+import play.api.cache.redis.RecoveryPolicy
+import play.api.inject._
+import play.api.{Configuration, Environment}
+
+class ApplicationModule extends Module {
+
+  def bindings( environment: Environment, configuration: Configuration ) = Seq(
+    // "custom" is the name in the configuration file
+    bind[ RecoveryPolicy ].qualifiedWith( "custom" ).to( classOf[ MyPolicy ] )
+  )
+}
+```
+
+If you use compile-time DI, override `recoveryPolicyResolver` in `RedisCacheComponents` and return the instance when the policy name matches.
 
 ## Running in different environments
 
