@@ -28,14 +28,18 @@ The major goal of the 2.0.x version was to support named caches and clean up the
 
 Removed implementation of deprecated `play.cache.CacheApi` and `play.api.cache.CacheApi`.
 
+`RecoveryPolicy` was moved from `play.api.cache.redis.impl` to `play.api.cache.redis`.
+
+Joda time implicit helpers for expiration computation in the `ExpirationImplicits` was deprecated as Play 2.6 deprecated joda-time library. There were introduced implicits for `java.time.LocalDateTime` instead.
+
+#### Runtime DI (Guice)
+
 Major redesign of `RedisCacheModule`, however, no changes in use are expected. Internal components are no longer registered into DI container.
+
+#### Compile-time DI
 
 Major redesign of `RedisCacheComponents`. See the [trait](https://github.com/KarelCemus/play-redis/blob/master/src/main/scala/play/api/cache/redis/RedisCacheComponents.scala#L14) for details. To create
 new API, call `cacheApi( instance )`, where the instance is either a String with the instance name or `RedisInstance` object with a custom configuration. This returns a `RedisCaches` object encapsulating all available APIs. In case of using multiple different APIs, it is suggested to **reuse this object** to prevent the duplicate creation of instances of the same cache connector. To provide a custom instance configuration, either override `redisInstanceResolver` mapping names to the objects or pass the `RedisInstance` object directly to the `cacheApi` call. For custom recovery policy override `recoveryPolicyResolver`.
-
-`RecoveryPolicy` was moved from `play.api.cache.redis.impl` to `play.api.cache.redis`.
-
-Joda time implicit helpers for expiration computation in the `ExpirationImplicits` was deprecated as Play 2.6 deprecated joda-time library. There was introduced implicits for `java.time.LocalDateTime` instead.
 
 ### Implementation changes
 
